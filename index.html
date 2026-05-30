@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Quotation Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <i class="ti ti-file-invoice"></i>
+        <span>QuoteAI</span>
+      </div>
+      <p class="header-sub">Professional quotations in seconds</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card form-card">
+
+      <!-- Institution Type -->
+      <section class="section">
+        <label class="section-label">
+          <i class="ti ti-building"></i> Institution type
+        </label>
+        <div class="inst-grid" id="inst-btns">
+          <button class="inst-btn active" data-val="School / College">🎓 School / College</button>
+          <button class="inst-btn" data-val="Hospital / Clinic">🏥 Hospital / Clinic</button>
+          <button class="inst-btn" data-val="Corporate Office">🏢 Corporate</button>
+          <button class="inst-btn" data-val="NGO / Charity">🤝 NGO / Charity</button>
+          <button class="inst-btn" data-val="Government Body">🏛 Government</button>
+          <button class="inst-btn" data-val="Retail / SME">🛒 Retail / SME</button>
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- Products -->
+      <section class="section">
+        <label class="section-label">
+          <i class="ti ti-package"></i> Products &amp; quantities
+        </label>
+        <div class="prod-headers">
+          <span>Product / item</span>
+          <span>Qty</span>
+          <span></span>
+        </div>
+        <div id="product-list">
+          <div class="product-row">
+            <input type="text" placeholder="e.g. A4 Copier Paper (Ream)" />
+            <input type="number" placeholder="50" min="1" />
+            <button class="remove-btn" onclick="removeRow(this)" title="Remove row">
+              <i class="ti ti-x"></i>
+            </button>
+          </div>
+        </div>
+        <button class="add-btn" onclick="addRow()">
+          <i class="ti ti-plus"></i> Add product
+        </button>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- Channel & Tone -->
+      <section class="section two-col">
+        <div>
+          <label class="section-label">
+            <i class="ti ti-message-2"></i> Channel
+          </label>
+          <div class="channel-row" id="channel-btns">
+            <button class="channel-btn active" data-val="WhatsApp">
+              <i class="ti ti-brand-whatsapp"></i> WhatsApp
+            </button>
+            <button class="channel-btn" data-val="Email">
+              <i class="ti ti-mail"></i> Email
+            </button>
+            <button class="channel-btn" data-val="SMS">
+              <i class="ti ti-device-mobile-message"></i> SMS
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="section-label">
+            <i class="ti ti-mood-smile"></i> Tone
+          </label>
+          <div class="tone-row" id="tone-btns">
+            <button class="tone-btn active" data-val="professional">Professional</button>
+            <button class="tone-btn" data-val="friendly">Friendly</button>
+            <button class="tone-btn" data-val="concise">Concise</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Business Name -->
+      <section class="section">
+        <label class="section-label" for="biz-name">
+          <i class="ti ti-building-store"></i> Your business name
+          <span class="optional">(optional)</span>
+        </label>
+        <input type="text" id="biz-name" placeholder="e.g. Sunrise Stationery Supplies" class="full-input" />
+      </section>
+
+      <!-- Generate Button -->
+      <button class="generate-btn" id="gen-btn" onclick="generate()">
+        <i class="ti ti-sparkles"></i> Generate quotation
+      </button>
+    </div>
+
+    <!-- Output -->
+    <div class="card output-card" id="output-area" style="display:none">
+      <div class="output-header">
+        <span class="output-label">
+          <i class="ti ti-file-text"></i> Generated quotation
+        </span>
+        <button class="copy-btn" onclick="copyText()">
+          <i class="ti ti-copy"></i> Copy
+        </button>
+      </div>
+      <div class="output-text" id="output-text"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by Claude AI · Built with ❤️ for bulk enquiry management</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
