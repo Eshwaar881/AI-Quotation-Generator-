@@ -1,0 +1,98 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyPb1AjrHDHP7gcpEIaK791U",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/Eshwaar881/AI-Quotation-Generator-/blob/main/Text%20Tokenizer\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "rBE1UMZG_QBI",
+        "outputId": "a86da3fb-14ed-4f0e-e7b4-9d610a8e19b3"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter a sentence: Hello! I'm 19 years old, and I don't like wasting time.\n",
+            "\n",
+            "Tokens:\n",
+            "hello\n",
+            "!\n",
+            "i'm\n",
+            "19\n",
+            "years\n",
+            "old\n",
+            ",\n",
+            "and\n",
+            "i\n",
+            "don't\n",
+            "like\n",
+            "wasting\n",
+            "time\n",
+            ".\n",
+            "\n",
+            "Total number of tokens: 14\n"
+          ]
+        }
+      ],
+      "source": [
+        "import re\n",
+        "\n",
+        "def tokenize(sentence):\n",
+        "    sentence = sentence.lower()\n",
+        "\n",
+        "    # Pattern for:\n",
+        "    # 1. Words with common contractions\n",
+        "    # 2. Numbers including decimals\n",
+        "    # 3. Punctuation marks\n",
+        "    pattern = r\"\\b\\d+(?:\\.\\d+)?\\b|\\b[a-z]+(?:'[a-z]+)?\\b|[^\\w\\s]\"\n",
+        "\n",
+        "    tokens = re.findall(pattern, sentence)\n",
+        "\n",
+        "    return tokens\n",
+        "\n",
+        "\n",
+        "# Input\n",
+        "sentence = input(\"Enter a sentence: \")\n",
+        "\n",
+        "# Tokenization\n",
+        "tokens = tokenize(sentence)\n",
+        "\n",
+        "# Output\n",
+        "print(\"\\nTokens:\")\n",
+        "for token in tokens:\n",
+        "    print(token)\n",
+        "\n",
+        "print(\"\\nTotal number of tokens:\", len(tokens))"
+      ]
+    }
+  ]
+}
